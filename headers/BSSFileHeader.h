@@ -11,15 +11,19 @@
  * @brief Manages the master header for the Blocked Sequence Set file.
  */
 class BSSFileHeader {
+
+private:
+    int rootRBN;
+
 public:
-    BSSFileHeader(uint32_t bSize = 512)
-        : version(1), headerRecordSize(sizeof(BSSFileHeader)),
-          blockSize(bSize), minBlockCapacity(50), recordCount(0),
-          blockCount(0), listHeadRBN(-1), availHeadRBN(-1), 
-          rootRBN(0), // <--- INITIALIZE ROOT RBN
-          stale(false),
-          recordSizeFieldBytes(4), sizeFormatType('B'),
-          fieldCount(6), primaryKeyFieldIndex(0)
+    BSSFileHeader(uint32_t bSize = 512): 
+        version(1), headerRecordSize(sizeof(BSSFileHeader)),
+        blockSize(bSize), minBlockCapacity(50), recordCount(0),
+        blockCount(0), listHeadRBN(-1), availHeadRBN(-1), 
+        rootRBN(0), // INITIALIZE ROOT RBN
+        stale(false),
+        recordSizeFieldBytes(4), sizeFormatType('B'),
+        fieldCount(6), primaryKeyFieldIndex(0)
     {
         memset(fileStructureType, 0, sizeof(fileStructureType));
         strncpy(fileStructureType, "BSS_COMMA_LEN_IND", sizeof(fileStructureType) - 1);
@@ -115,7 +119,7 @@ private:
     int listHeadRBN;
     int availHeadRBN;
     
-    int rootRBN; // <--- NEW FIELD FOR B+ TREE ROOT
+    int rootRBN; // NEW FIELD FOR B+ TREE ROOT
     
     bool stale;
     uint32_t recordSizeFieldBytes;
