@@ -1,3 +1,8 @@
+/**
+ * @file BSSFileHeader.h
+ * @brief Defines BSSFileHeader, the master header for the sequence-set file.
+ */
+
 #ifndef BSSFILEHEADER_H
 #define BSSFILEHEADER_H
 
@@ -8,7 +13,8 @@
 #include <vector>
 
 /**
- * @brief Manages the master header for the Blocked Sequence Set file.
+ * @class BSSFileHeader
+ * @brief Stores metadata for the Blocked Sequence Set file, including root RBN.
  */
 class BSSFileHeader {
 
@@ -16,6 +22,10 @@ private:
     int rootRBN;
 
 public:
+    /**
+     * @brief Constructs a header with default schema and parameters.
+     * @param bSize Block size in bytes.
+     */
     BSSFileHeader(uint32_t bSize = 512): 
         version(1), headerRecordSize(sizeof(BSSFileHeader)),
         blockSize(bSize), minBlockCapacity(50), recordCount(0),
@@ -43,7 +53,11 @@ public:
         setFieldSchema(5, "Longitude", "DOUBLE", "NUMERIC");
     }
 
-    // Writes the header object directly to the start of the file
+    /**
+     * @brief Writes the header to the start of the file.
+     * @param file Output file stream.
+     * @return True on success.
+     */
     bool write(std::fstream& file) const {
         file.seekp(0, std::ios::beg);
         size_t writeSize = (sizeof(BSSFileHeader) < blockSize) ? sizeof(BSSFileHeader) : blockSize;
@@ -56,7 +70,11 @@ public:
         return file.good();
     }
 
-    // Reads the header object directly from the start of the file
+    /**
+     * @brief Reads the header from the start of the file.
+     * @param file Input file stream.
+     * @return True on success.
+     */
     bool read(std::fstream& file) {
         file.seekg(0, std::ios::beg);
         file.read(reinterpret_cast<char*>(this), sizeof(BSSFileHeader));
@@ -70,7 +88,7 @@ public:
     int getListHeadRBN() const { return listHeadRBN; }
     int getAvailHeadRBN() const { return availHeadRBN; }
     
-    // NEW: Root RBN Accessors
+    /** @brief Gets the root RBN for the B+Tree. */
     int getRootRBN() const { return rootRBN; }
     void setRootRBN(int rbn) { rootRBN = rbn; }
 
@@ -79,7 +97,7 @@ public:
     void setListHeadRBN(int rbn) { listHeadRBN = rbn; }
     void setAvailHeadRBN(int rbn) { availHeadRBN = rbn; }
 
-    //--- header-architecture info ---
+    /** @brief Sets the root RBN for the B+Tree. */
     uint32_t getRecordSizeFieldBytes() const { return recordSizeFieldBytes; }
     void setRecordSizeFieldBytes(uint32_t v) { recordSizeFieldBytes = v; }
     char getSizeFormatType() const { return sizeFormatType; }
@@ -102,6 +120,13 @@ public:
     void     setPrimaryKeyFieldIndex(uint16_t idx) { primaryKeyFieldIndex = idx; }
 
 private:
+    /**
+     * @brief Sets schema information for a field.
+     * @param i Index of the field.
+     * @param name Field name.
+     * @param type Field type.
+     * @param format Format string.
+     */
     void setFieldSchema(uint16_t i, const char* name, const char* type, const char* format) {
         if (i >= 6) return;
         std::strncpy(fieldNames[i],   name,   sizeof(fieldNames[i])   - 1);

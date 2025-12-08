@@ -1,3 +1,8 @@
+/**
+ * @file HeaderBuffer.h
+ * @brief Declares structures for a generic header record and field schema.
+ */
+
 #ifndef HeaderBuffer_H
 #define HeaderBuffer_H
 
@@ -9,8 +14,10 @@
 #include <chrono>       // For getting the current date/time
 #include <iomanip>      // For formatting the date/time
 
-
-// Enum to represent the data type of a field
+/**
+ * @enum DataType
+ * @brief Supported data types for header fields.
+ */
 enum class DataType : uint8_t {
     STRING,
     UINT32,
@@ -18,12 +25,18 @@ enum class DataType : uint8_t {
     DOUBLE
 };
 
-// Holds metadata for a single field in a record (as per your image)
+/**
+ * @struct FieldSchema
+ * @brief Describes a single field in the file schema.
+ */
 struct FieldSchema {
     std::string fieldName;
     DataType fieldType;
 
-    // Writes this schema object to a binary stream
+    /**
+     * @brief Writes this schema to a binary stream.
+     * @param out Output stream.
+     */
     void write(std::ostream& out) const {
         uint16_t nameLen = fieldName.length();
         out.write(reinterpret_cast<const char*>(&nameLen), sizeof(nameLen));
@@ -31,7 +44,10 @@ struct FieldSchema {
         out.write(reinterpret_cast<const char*>(&fieldType), sizeof(fieldType));
     }
 
-    // Reads this schema object from a binary stream
+    /**
+     * @brief Reads this schema from a binary stream.
+     * @param in Input stream.
+     */
     void read(std::istream& in) {
         uint16_t nameLen = 0;
         in.read(reinterpret_cast<char*>(&nameLen), sizeof(nameLen));
@@ -42,7 +58,10 @@ struct FieldSchema {
 };
 
 
-
+/**
+ * @class HeaderRecordBuffer
+ * @brief Manages a self-describing header record with schema and metadata.
+ */
 class HeaderRecordBuffer {
 public:
     char fileStructureType[16] = "ZIP_CODE_DATA"; // Fixed-size file type identifier
@@ -55,6 +74,10 @@ public:
     // A list of all the fields this file contains
     std::vector<FieldSchema> fields;
 
+    /**
+     * @brief Writes the header (size + payload) to an output stream.
+     * @param out Output stream.
+     */
     void writeHeader(std::ostream& out) {
         // Automatically generate the creation date string
         auto now = std::chrono::system_clock::now();
@@ -100,6 +123,11 @@ public:
         out.write(headerBuffer.str().c_str(), totalHeaderSize);
     }
 
+    /**
+     * @brief Reads the header (size + payload) from an input stream.
+     * @param in Input stream.
+     * @return True on success.
+     */
     bool readHeader(std::istream& in) {
         uint32_t totalHeaderSize = 0;
         if (!in.read(reinterpret_cast<char*>(&totalHeaderSize), sizeof(totalHeaderSize))) return false;
@@ -134,7 +162,10 @@ public:
         return true;
     }
 
-    // Getter for record count
+    /**
+     * @brief Gets the record count stored in the header.
+     * @return Number of records.
+     */
     uint64_t getRecordCount() const { return recordCount; }
 };
 
