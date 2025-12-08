@@ -1,0 +1,173 @@
+\doxysection{src/main.cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{src/main.cpp@{src/main.cpp}}
+
+
+Provides the command-\/line driver for building and querying the B+\+Tree.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$iomanip$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$limits$>$}\newline
+{\ttfamily \#include "{}BSSFile.\+h"{}}\newline
+{\ttfamily \#include "{}BSSBlock.\+h"{}}\newline
+{\ttfamily \#include "{}Zip\+Code\+Record\+Buffer.\+h"{}}\newline
+{\ttfamily \#include "{}convert\+CSV.\+h"{}}\newline
+{\ttfamily \#include "{}BPlus\+Tree.\+h"{}}\newline
+Include dependency graph for main.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{main_8cpp_abeb73fe141a27bea24c1a5c867537eb9}{ensure\+Binary\+Data\+Exists}} ()
+\begin{DoxyCompactList}\small\item\em Helper to ensure the raw binary data exists before building BSS/\+BTree. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8cpp_ac271e1c2ceb206729d8ecfe807041471}{search\+By\+State}} (const string \&bss\+File\+Name, const string \&state\+Query)
+\begin{DoxyCompactList}\small\item\em Search by State\+: Demonstrates using the file as a "{}\+Sequence Set"{} This ignores the B-\/\+Tree Index and scans the linked leaves directly. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8cpp_a4622bfe969a0480a36085565ee595996}{print\+Usage}} (const char \texorpdfstring{$\ast$}{*}prog\+Name)
+\item 
+int \mbox{\hyperlink{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Entry point for the B+\+Tree application. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const string \mbox{\hyperlink{main_8cpp_af68890856ad988da00e86d2476f54acd}{CSV\+\_\+\+FILE}} = "{}Data/us\+\_\+postal\+\_\+codes.\+csv"{}
+\item 
+const string \mbox{\hyperlink{main_8cpp_a5c2b94ee9cdd172cc09f84f740461fc0}{BINARY\+\_\+\+DATA\+\_\+\+FILE}} = "{}Data/new\+Binary\+PCodes.\+dat"{}
+\item 
+const string \mbox{\hyperlink{main_8cpp_aad7c6cf0cbaa31ee34675bc1caa05efe}{BSS\+\_\+\+FILE}} = "{}Data/zip\+Codes.\+bss"{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Provides the command-\/line driver for building and querying the B+\+Tree. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{main_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_abeb73fe141a27bea24c1a5c867537eb9}\index{main.cpp@{main.cpp}!ensureBinaryDataExists@{ensureBinaryDataExists}}
+\index{ensureBinaryDataExists@{ensureBinaryDataExists}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{ensureBinaryDataExists()}{ensureBinaryDataExists()}}
+{\footnotesize\ttfamily \label{main_8cpp_abeb73fe141a27bea24c1a5c867537eb9} 
+void ensure\+Binary\+Data\+Exists (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Helper to ensure the raw binary data exists before building BSS/\+BTree. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=304pt]{main_8cpp_abeb73fe141a27bea24c1a5c867537eb9_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=275pt]{main_8cpp_abeb73fe141a27bea24c1a5c867537eb9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97}\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{argv}{\mbox{[}$\,$\mbox{]}}\end{DoxyParamCaption})}
+
+
+
+Entry point for the B+\+Tree application. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & Argument count. \\
+\hline
+{\em argv} & Argument vector. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Exit status code. 
+\end{DoxyReturn}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a4622bfe969a0480a36085565ee595996}\index{main.cpp@{main.cpp}!printUsage@{printUsage}}
+\index{printUsage@{printUsage}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{printUsage()}{printUsage()}}
+{\footnotesize\ttfamily \label{main_8cpp_a4622bfe969a0480a36085565ee595996} 
+void print\+Usage (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{prog\+Name}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=216pt]{main_8cpp_a4622bfe969a0480a36085565ee595996_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_ac271e1c2ceb206729d8ecfe807041471}\index{main.cpp@{main.cpp}!searchByState@{searchByState}}
+\index{searchByState@{searchByState}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{searchByState()}{searchByState()}}
+{\footnotesize\ttfamily \label{main_8cpp_ac271e1c2ceb206729d8ecfe807041471} 
+void search\+By\+State (\begin{DoxyParamCaption}\item[{const string \&}]{bss\+File\+Name}{, }\item[{const string \&}]{state\+Query}{}\end{DoxyParamCaption})}
+
+
+
+Search by State\+: Demonstrates using the file as a "{}\+Sequence Set"{} This ignores the B-\/\+Tree Index and scans the linked leaves directly. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_ac271e1c2ceb206729d8ecfe807041471_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{main_8cpp_ac271e1c2ceb206729d8ecfe807041471_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{main_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{main_8cpp_a5c2b94ee9cdd172cc09f84f740461fc0}\index{main.cpp@{main.cpp}!BINARY\_DATA\_FILE@{BINARY\_DATA\_FILE}}
+\index{BINARY\_DATA\_FILE@{BINARY\_DATA\_FILE}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{BINARY\_DATA\_FILE}{BINARY\_DATA\_FILE}}
+{\footnotesize\ttfamily \label{main_8cpp_a5c2b94ee9cdd172cc09f84f740461fc0} 
+const string BINARY\+\_\+\+DATA\+\_\+\+FILE = "{}Data/new\+Binary\+PCodes.\+dat"{}}
+
+\Hypertarget{main_8cpp_aad7c6cf0cbaa31ee34675bc1caa05efe}\index{main.cpp@{main.cpp}!BSS\_FILE@{BSS\_FILE}}
+\index{BSS\_FILE@{BSS\_FILE}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{BSS\_FILE}{BSS\_FILE}}
+{\footnotesize\ttfamily \label{main_8cpp_aad7c6cf0cbaa31ee34675bc1caa05efe} 
+const string BSS\+\_\+\+FILE = "{}Data/zip\+Codes.\+bss"{}}
+
+\Hypertarget{main_8cpp_af68890856ad988da00e86d2476f54acd}\index{main.cpp@{main.cpp}!CSV\_FILE@{CSV\_FILE}}
+\index{CSV\_FILE@{CSV\_FILE}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{CSV\_FILE}{CSV\_FILE}}
+{\footnotesize\ttfamily \label{main_8cpp_af68890856ad988da00e86d2476f54acd} 
+const string CSV\+\_\+\+FILE = "{}Data/us\+\_\+postal\+\_\+codes.\+csv"{}}
+

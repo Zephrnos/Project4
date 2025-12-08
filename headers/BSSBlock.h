@@ -1,3 +1,8 @@
+/**
+ * @file BSSBlock.h
+ * @brief Defines the BSSBlock class for managing a sequence-set block.
+ */
+
 #ifndef BSSBLOCK_H
 #define BSSBLOCK_H
 
@@ -25,10 +30,16 @@ public:
         char blockType; // 'A' = Active, 'V' = Avail, 'H' = Header (for RBN 0)
     };
 
+    /**
+     * @brief Constructs a block with a given size.
+     * @param bSize Block size in bytes.
+     */
     BSSBlock(uint32_t bSize = 512);
     ~BSSBlock();
 
-    // Initializes block to an empty, active state
+    /**
+     * @brief Resets the block to an empty active block.
+     */
     void clear();
 
     /**
@@ -54,16 +65,28 @@ public:
      */
     bool read(std::fstream& file, int rbn, uint32_t bSize);
 
-    // Writes the block's buffer to the file at a specific RBN
+    /**
+     * @brief Writes this block to disk.
+     * @param file Stream to write to.
+     * @param rbn Relative block number.
+     * @return True on success.
+     */
     bool write(std::fstream& file, int rbn) const;
 
-    // Gets all records from this block, unpacked.
+    /**
+     * @brief Returns all unpacked records.
+     * @return Vector of records.
+     */
     std::vector<ZipCodeRecordBuffer> unpackAllRecords() const;
 
-    // --- Accessors ---
+    /**
+     * @brief Returns the highest key stored in the block.
+     */
     std::string getHighestKey() const { return highestKey; }
 
-    // (Inlined for performance, as it's a simple cast)
+    /**
+     * @brief Returns pointer to the block header.
+     */
     BlockHeader* getHeader() const { return reinterpret_cast<BlockHeader*>(buffer); }
 
 private:

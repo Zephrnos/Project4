@@ -1,0 +1,89 @@
+\doxysection{headers/\+Zip\+Code\+Record\+Buffer.h File Reference}
+\hypertarget{_zip_code_record_buffer_8h}{}\label{_zip_code_record_buffer_8h}\index{headers/ZipCodeRecordBuffer.h@{headers/ZipCodeRecordBuffer.h}}
+
+
+Declares \doxylink{class_zip_code_record_buffer}{Zip\+Code\+Record\+Buffer} for packing/unpacking postal code records.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$limits$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$cctype$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+Include dependency graph for Zip\+Code\+Record\+Buffer.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_zip_code_record_buffer_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_zip_code_record_buffer_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_zip_code_record_buffer}{Zip\+Code\+Record\+Buffer}}
+\begin{DoxyCompactList}\small\item\em Holds a single postal code record and supports CSV/binary conversions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const int \mbox{\hyperlink{_zip_code_record_buffer_8h_a969734ccd0fb4c64af5feaf82444e8c9}{ZIP\+\_\+\+CODE\+\_\+\+LENGTH}} = 5
+\item 
+const int \mbox{\hyperlink{_zip_code_record_buffer_8h_a1ce8bf1cd619db62b243547c4385dd7a}{PLACE\+\_\+\+NAME\+\_\+\+LENGTH}} = 50
+\item 
+const int \mbox{\hyperlink{_zip_code_record_buffer_8h_aa65df35fca6800846b8dfc94b82c91c8}{STATE\+\_\+\+LENGTH}} = 2
+\item 
+const int \mbox{\hyperlink{_zip_code_record_buffer_8h_ae4efbfcf300a178dab17e453dafa2681}{COUNTY\+\_\+\+LENGTH}} = 50
+\item 
+const int \mbox{\hyperlink{_zip_code_record_buffer_8h_a4b672ae80b372f5fe04e1b846121db71}{LAT\+\_\+\+LONG\+\_\+\+LENGTH}} = 10
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares \doxylink{class_zip_code_record_buffer}{Zip\+Code\+Record\+Buffer} for packing/unpacking postal code records. 
+
+
+
+\label{doc-var-members}
+\Hypertarget{_zip_code_record_buffer_8h_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{_zip_code_record_buffer_8h_ae4efbfcf300a178dab17e453dafa2681}\index{ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}!COUNTY\_LENGTH@{COUNTY\_LENGTH}}
+\index{COUNTY\_LENGTH@{COUNTY\_LENGTH}!ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}}
+\doxysubsubsection{\texorpdfstring{COUNTY\_LENGTH}{COUNTY\_LENGTH}}
+{\footnotesize\ttfamily \label{_zip_code_record_buffer_8h_ae4efbfcf300a178dab17e453dafa2681} 
+const int COUNTY\+\_\+\+LENGTH = 50}
+
+\Hypertarget{_zip_code_record_buffer_8h_a4b672ae80b372f5fe04e1b846121db71}\index{ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}!LAT\_LONG\_LENGTH@{LAT\_LONG\_LENGTH}}
+\index{LAT\_LONG\_LENGTH@{LAT\_LONG\_LENGTH}!ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}}
+\doxysubsubsection{\texorpdfstring{LAT\_LONG\_LENGTH}{LAT\_LONG\_LENGTH}}
+{\footnotesize\ttfamily \label{_zip_code_record_buffer_8h_a4b672ae80b372f5fe04e1b846121db71} 
+const int LAT\+\_\+\+LONG\+\_\+\+LENGTH = 10}
+
+\Hypertarget{_zip_code_record_buffer_8h_a1ce8bf1cd619db62b243547c4385dd7a}\index{ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}!PLACE\_NAME\_LENGTH@{PLACE\_NAME\_LENGTH}}
+\index{PLACE\_NAME\_LENGTH@{PLACE\_NAME\_LENGTH}!ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}}
+\doxysubsubsection{\texorpdfstring{PLACE\_NAME\_LENGTH}{PLACE\_NAME\_LENGTH}}
+{\footnotesize\ttfamily \label{_zip_code_record_buffer_8h_a1ce8bf1cd619db62b243547c4385dd7a} 
+const int PLACE\+\_\+\+NAME\+\_\+\+LENGTH = 50}
+
+\Hypertarget{_zip_code_record_buffer_8h_aa65df35fca6800846b8dfc94b82c91c8}\index{ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}!STATE\_LENGTH@{STATE\_LENGTH}}
+\index{STATE\_LENGTH@{STATE\_LENGTH}!ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}}
+\doxysubsubsection{\texorpdfstring{STATE\_LENGTH}{STATE\_LENGTH}}
+{\footnotesize\ttfamily \label{_zip_code_record_buffer_8h_aa65df35fca6800846b8dfc94b82c91c8} 
+const int STATE\+\_\+\+LENGTH = 2}
+
+\Hypertarget{_zip_code_record_buffer_8h_a969734ccd0fb4c64af5feaf82444e8c9}\index{ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}!ZIP\_CODE\_LENGTH@{ZIP\_CODE\_LENGTH}}
+\index{ZIP\_CODE\_LENGTH@{ZIP\_CODE\_LENGTH}!ZipCodeRecordBuffer.h@{ZipCodeRecordBuffer.h}}
+\doxysubsubsection{\texorpdfstring{ZIP\_CODE\_LENGTH}{ZIP\_CODE\_LENGTH}}
+{\footnotesize\ttfamily \label{_zip_code_record_buffer_8h_a969734ccd0fb4c64af5feaf82444e8c9} 
+const int ZIP\+\_\+\+CODE\+\_\+\+LENGTH = 5}
+

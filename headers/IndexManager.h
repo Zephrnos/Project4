@@ -1,3 +1,8 @@
+/**
+ * @file IndexManager.h
+ * @brief Declares IndexManager for ZIP → offset indexing of binary files.
+ */
+
 #ifndef INDEX_MANAGER_H
 #define INDEX_MANAGER_H
 
@@ -10,11 +15,6 @@
 /**
  * @class IndexManager
  * @brief Builds, stores, and retrieves a ZIP → offset index for binary ZIP data files.
- *
- * The IndexManager is responsible for:
- *  - Scanning a binary data file and extracting ZIP → byte offset mappings.
- *  - Writing this mapping to a compact binary index file.
- *  - Loading the index from disk for fast ZIP code lookups.
  */
 class IndexManager {
 private:

@@ -1,3 +1,8 @@
+/**
+ * @file ZipCodeRecordBuffer.h
+ * @brief Declares ZipCodeRecordBuffer for packing/unpacking postal code records.
+ */
+
 #ifndef ZipCodeRecordBuffer_H
 #define ZipCodeRecordBuffer_H
 
@@ -16,12 +21,23 @@ const int STATE_LENGTH = 2;
 const int COUNTY_LENGTH = 50;
 const int LAT_LONG_LENGTH = 10;
 
+/**
+ * @class ZipCodeRecordBuffer
+ * @brief Holds a single postal code record and supports CSV/binary conversions.
+ */
 class ZipCodeRecordBuffer {
 public:
+    /**
+     * @brief Default constructor initializes all fields to empty.
+     */
     ZipCodeRecordBuffer() {
         for (int i = 0; i < 6; ++i) m_fields[i] = "";
     }
 
+    /**
+     * @brief Packs the record into a comma-separated string.
+     * @return Packed CSV string.
+     */
     std::string pack() const {
     std::ostringstream ss;
     ss << m_fields[0] << ','    // Zip
@@ -33,6 +49,11 @@ public:
     return ss.str();
 }
 
+    /**
+     * @brief Unpacks a comma-separated record string into fields.
+     * @param recordString Input CSV record.
+     * @return True on success.
+     */
     bool unpack(const std::string& recordString) {
         std::istringstream ss(recordString);
         std::vector<std::string> fields;
@@ -72,7 +93,11 @@ public:
         }
     }
 
-    // Reads until a valid data record is found or EOF; returns true when a valid record is parsed
+    /**
+     * @brief Reads and parses the next valid record from a CSV-like stream.
+     * @param file Input stream.
+     * @return True when a valid record is parsed, false on EOF.
+     */
     bool ReadRecord(std::istream& file) {
         std::string line;
         while (std::getline(file, line)) {
@@ -156,14 +181,20 @@ public:
         return false;
     }
 
+    /// @brief Returns the ZIP code field.
     std::string getZipCode() const { return m_fields[0]; }
+    /// @brief Returns the place name field.
     std::string getPlaceName() const { return m_fields[1]; }
+    /// @brief Returns the state field.
     std::string getState() const { return m_fields[2]; }
+    /// @brief Returns the county field.
     std::string getCounty() const { return m_fields[3]; }
+    /// @brief Returns the latitude value.
     double getLatitude() const { return latitude; }
+    /// @brief Returns the longitude value.
     double getLongitude() const { return longitude; }
 
-    // Print method for displaying record information
+    /** @brief Prints the record to stdout in a simple format. */
     void print() const {
         std::cout << "ZIP: " << m_fields[0]
                   << " | Place: " << m_fields[1]

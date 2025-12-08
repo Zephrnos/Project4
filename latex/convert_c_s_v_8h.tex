@@ -1,0 +1,106 @@
+\doxysection{headers/convert\+CSV.h File Reference}
+\hypertarget{convert_c_s_v_8h}{}\label{convert_c_s_v_8h}\index{headers/convertCSV.h@{headers/convertCSV.h}}
+
+
+Declares helper functions for CSV and binary postal-\/code conversion.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+Include dependency graph for convert\+CSV.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=328pt]{convert_c_s_v_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=274pt]{convert_c_s_v_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{convert_c_s_v_8h_ad5db628e3893b815107a244c4e9ff2c8}{len\+Read}} (std\+::ofstream \&output, const std\+::string \&record)
+\begin{DoxyCompactList}\small\item\em Writes a length-\/prefixed record to an output stream. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{convert_c_s_v_8h_a3dbe833579618737e64f147aee9c6fba}{process\+File}} (std\+::string \&input\+File\+Name, const std\+::string \&output\+File\+Name)
+\begin{DoxyCompactList}\small\item\em Converts an input file into a length-\/indicated binary file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{convert_c_s_v_8h_ae5721f8ba90d1f1c3cb6c9e06b558472}{binary\+To\+CSV}} ()
+\begin{DoxyCompactList}\small\item\em Converts a binary file back into CSV format. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares helper functions for CSV and binary postal-\/code conversion. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{convert_c_s_v_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{convert_c_s_v_8h_ae5721f8ba90d1f1c3cb6c9e06b558472}\index{convertCSV.h@{convertCSV.h}!binaryToCSV@{binaryToCSV}}
+\index{binaryToCSV@{binaryToCSV}!convertCSV.h@{convertCSV.h}}
+\doxysubsubsection{\texorpdfstring{binaryToCSV()}{binaryToCSV()}}
+{\footnotesize\ttfamily \label{convert_c_s_v_8h_ae5721f8ba90d1f1c3cb6c9e06b558472} 
+void binary\+To\+CSV (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Converts a binary file back into CSV format. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{convert_c_s_v_8h_ae5721f8ba90d1f1c3cb6c9e06b558472_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{convert_c_s_v_8h_ad5db628e3893b815107a244c4e9ff2c8}\index{convertCSV.h@{convertCSV.h}!lenRead@{lenRead}}
+\index{lenRead@{lenRead}!convertCSV.h@{convertCSV.h}}
+\doxysubsubsection{\texorpdfstring{lenRead()}{lenRead()}}
+{\footnotesize\ttfamily \label{convert_c_s_v_8h_ad5db628e3893b815107a244c4e9ff2c8} 
+void len\+Read (\begin{DoxyParamCaption}\item[{std\+::ofstream \&}]{output}{, }\item[{const std\+::string \&}]{record}{}\end{DoxyParamCaption})}
+
+
+
+Writes a length-\/prefixed record to an output stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em output} & Output binary stream. \\
+\hline
+{\em record} & Record string to write. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{convert_c_s_v_8h_a3dbe833579618737e64f147aee9c6fba}\index{convertCSV.h@{convertCSV.h}!processFile@{processFile}}
+\index{processFile@{processFile}!convertCSV.h@{convertCSV.h}}
+\doxysubsubsection{\texorpdfstring{processFile()}{processFile()}}
+{\footnotesize\ttfamily \label{convert_c_s_v_8h_a3dbe833579618737e64f147aee9c6fba} 
+void process\+File (\begin{DoxyParamCaption}\item[{std\+::string \&}]{input\+File\+Name}{, }\item[{const std\+::string \&}]{output\+File\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Converts an input file into a length-\/indicated binary file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em input\+File\+Name} & Input CSV or text filename (by reference to allow reuse). \\
+\hline
+{\em output\+File\+Name} & Output binary filename. \\
+\hline
+\end{DoxyParams}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{convert_c_s_v_8h_a3dbe833579618737e64f147aee9c6fba_icgraph}
+\end{center}
+\end{figure}

@@ -1,3 +1,8 @@
+/**
+ * @file BTreeIndexBlock.h
+ * @brief Defines BTreeIndexBlock, an internal index node for the B+ Tree.
+ */
+
 #ifndef BTREE_INDEX_BLOCK_H
 #define BTREE_INDEX_BLOCK_H
 
@@ -7,24 +12,34 @@
 #include <cstring>
 #include <algorithm>
 
-// Represents an internal node in the B+ Tree
-// Structure: [Count (4 bytes)] [ {Key (5 bytes), RBN (4 bytes)} ... ]
+/**
+ * @class BTreeIndexBlock
+ * @brief Represents an internal index block storing (key, RBN) entries.
+ * Structure (on disk): [Count (4 bytes)] [ {Key (5 bytes), RBN (4 bytes)} ... ]
+ */
 class BTreeIndexBlock {
 public:
+    /** @brief Single index entry: largest key of child and its RBN. */
     struct IndexEntry {
         std::string key; // The largest key in the child block
         int rbn;         // The RBN of the child block
     };
 
+    /**
+     * @brief Constructs an index block with a given block size.
+     * @param bSize Block size in bytes.
+     */
     BTreeIndexBlock(uint32_t bSize = 512) : blockSize(bSize) {
         buffer = new char[blockSize];
         clear();
     }
 
+    /** @brief Destructor, frees internal buffer. */
     ~BTreeIndexBlock() {
         delete[] buffer;
     }
 
+    /** @brief Clears the block buffer and entry list. */
     void clear() {
         std::memset(buffer, 0, blockSize);
         entries.clear();
@@ -32,7 +47,12 @@ public:
         // For simplicity, we assume we just pack entries directly after a count.
     }
 
-    // Add a Key/RBN pair to this block
+    /**
+     * @brief Adds a (key, RBN) entry if it fits.
+     * @param key Largest key for the child.
+     * @param rbn Child RBN.
+     * @return True if added, false if block is full.
+     */
     bool addEntry(const std::string& key, int rbn) {
         // Calculate size: 4 bytes (global count) + existing entries + new entry
         // Entry size = 5 (Zip) + 4 (int) = 9 bytes
@@ -47,7 +67,11 @@ public:
         return true;
     }
 
-    // Get the RBN for a specific key (Search logic)
+    /**
+     * @brief Finds the child RBN to follow for a given search key.
+     * @param searchKey Key being searched for.
+     * @return RBN of the chosen child, or -1 if none.
+     */
     int search(const std::string& searchKey) {
         // Linear search (or binary search) through entries
         // In B+ Tree, we look for the first key >= searchKey
@@ -62,7 +86,7 @@ public:
         return -1;
     }
 
-    // Write to raw buffer
+    /** @brief Packs entries into the raw buffer. */
     void pack() {
         std::memset(buffer, 0, blockSize);
         char* ptr = buffer;
@@ -88,7 +112,7 @@ public:
         }
     }
 
-    // Read from raw buffer
+    /** @brief Unpacks entries from the raw buffer. */
     void unpack() {
         entries.clear();
         char* ptr = buffer;
@@ -116,7 +140,12 @@ public:
         }
     }
 
-    // File IO helper
+    /**
+     * @brief Writes this block to disk at the given RBN.
+     * @param file Stream to write to.
+     * @param rbn Relative block number.
+     * @return True on success.
+     */
     bool write(std::fstream& file, int rbn) {
         pack(); // Ensure buffer is up to date
         file.seekp((long long)rbn * blockSize, std::ios::beg);
@@ -124,6 +153,12 @@ public:
         return file.good();
     }
 
+    /**
+     * @brief Reads a block from disk at the given RBN.
+     * @param file Stream to read from.
+     * @param rbn Relative block number.
+     * @return True on success.
+     */
     bool read(std::fstream& file, int rbn) {
         file.seekg((long long)rbn * blockSize, std::ios::beg);
         file.read(buffer, blockSize);
@@ -134,6 +169,10 @@ public:
         return false;
     }
 
+    /**
+     * @brief Returns the highest key stored in this index block.
+     * @return Highest key or empty string if no entries.
+     */
     std::string getHighestKey() const {
         if (entries.empty()) return "";
         return entries.back().key;

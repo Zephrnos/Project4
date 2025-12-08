@@ -1,0 +1,40 @@
+\doxysection{headers/\+BTree\+Index\+Block.h File Reference}
+\hypertarget{_b_tree_index_block_8h}{}\label{_b_tree_index_block_8h}\index{headers/BTreeIndexBlock.h@{headers/BTreeIndexBlock.h}}
+
+
+Defines \doxylink{class_b_tree_index_block}{BTree\+Index\+Block}, an internal index node for the B+ Tree.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$cstring$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+Include dependency graph for BTree\+Index\+Block.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_b_tree_index_block_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{_b_tree_index_block_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_b_tree_index_block}{BTree\+Index\+Block}}
+\begin{DoxyCompactList}\small\item\em Represents an internal index block storing (key, RBN) entries. Structure (on disk)\+: \mbox{[}Count (4 bytes)\mbox{]} \mbox{[} \{Key (5 bytes), RBN (4 bytes)\} ... \mbox{]}. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{struct_b_tree_index_block_1_1_index_entry}{BTree\+Index\+Block\+::\+Index\+Entry}}
+\begin{DoxyCompactList}\small\item\em Single index entry\+: largest key of child and its RBN. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines \doxylink{class_b_tree_index_block}{BTree\+Index\+Block}, an internal index node for the B+ Tree. 
+

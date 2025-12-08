@@ -1,0 +1,39 @@
+\doxysection{BPlus\+Tree.\+h}
+\hypertarget{_b_plus_tree_8h_source}{}\label{_b_plus_tree_8h_source}\index{headers/BPlusTree.h@{headers/BPlusTree.h}}
+\mbox{\hyperlink{_b_plus_tree_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ BPLUSTREE\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ BPLUSTREE\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_b_s_s_file_8h}{BSSFile.h}}"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_b_tree_index_block_8h}{BTreeIndexBlock.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_b_plus_tree_aedd55fe019bd1e3165738a2de0734cae}{BPlusTree}}\ \{}
+\DoxyCodeLine{00019\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{class_b_plus_tree_aedd55fe019bd1e3165738a2de0734cae}{BPlusTree}}()\ \{\}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_plus_tree_aa8fa73be194746d4c47a897b0253eded}{build}}(\textcolor{keyword}{const}\ std::string\&\ bssFileName,\ \textcolor{keyword}{const}\ std::string\&\ inputCsv);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_plus_tree_a2ce346e4524d53c0acc11aa487abe96c}{search}}(\textcolor{keyword}{const}\ std::string\&\ zipCode);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_plus_tree_a700c0f10028db84b84dbc5ddc987d605}{dumpTree}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{class_b_s_s_file}{BSSFile}}\ bssFile;\ \textcolor{comment}{//\ Manages\ the\ file\ handle\ and\ leaf\ nodes}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ rootRBN;\ \ \ \ \ \textcolor{comment}{//\ Relative\ Block\ Number\ of\ the\ root}}
+\DoxyCodeLine{00043\ \ \ \ \ }
+\DoxyCodeLine{00052\ \ \ \ \ std::vector<std::pair<std::string,\ int>>\ writeIndexLevel(}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ std::fstream\&\ file,\ }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<std::pair<std::string,\ int>>\&\ childEntries,\ }
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\&\ nextFreeRBN,\ }
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ blockSize}
+\DoxyCodeLine{00057\ \ \ \ \ );}
+\DoxyCodeLine{00058\ \};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

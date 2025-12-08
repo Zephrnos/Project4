@@ -1,0 +1,177 @@
+\doxysection{BSSIndex Class Reference}
+\hypertarget{class_b_s_s_index}{}\label{class_b_s_s_index}\index{BSSIndex@{BSSIndex}}
+
+
+Index for the Blocked Sequence Set file.  
+
+
+
+
+{\ttfamily \#include $<$BSSIndex.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_b_s_s_index_aae1cb5f2330245c5f82c834a4a077fab}{BSSIndex}} ()=default
+\item 
+void \mbox{\hyperlink{class_b_s_s_index_a1d6298870fd94c54ee3e10ec61450364}{build}} (\mbox{\hyperlink{class_b_s_s_file}{BSSFile}} \&bss\+File)
+\begin{DoxyCompactList}\small\item\em Builds the index by scanning all blocks in the BSS file. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_b_s_s_index_affa924e1972967f04d69ec7535f46817}{find\+RBN}} (const std\+::string \&key) const
+\begin{DoxyCompactList}\small\item\em Finds the RBN of the block that may contain the given key. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_b_s_s_index_acec341c2e4787db8926ff5a5ac5d847a}{write}} (const std\+::string \&filename) const
+\begin{DoxyCompactList}\small\item\em Writes the index to a binary file. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_b_s_s_index_a0a89f67fea3a5364e1c2241c288d7d66}{read}} (const std\+::string \&filename)
+\begin{DoxyCompactList}\small\item\em Reads the index from a binary file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_b_s_s_index_a8defe186570ed505951725cca0872c01}{dump}} (std\+::ostream \&os) const
+\begin{DoxyCompactList}\small\item\em Prints the index contents. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Index for the Blocked Sequence Set file. 
+
+Maps the highest key in each block to its RBN for efficient searching. This allows binary search through blocks instead of sequential scanning. 
+
+\label{doc-constructors}
+\Hypertarget{class_b_s_s_index_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_b_s_s_index_aae1cb5f2330245c5f82c834a4a077fab}\index{BSSIndex@{BSSIndex}!BSSIndex@{BSSIndex}}
+\index{BSSIndex@{BSSIndex}!BSSIndex@{BSSIndex}}
+\doxysubsubsection{\texorpdfstring{BSSIndex()}{BSSIndex()}}
+{\footnotesize\ttfamily \label{class_b_s_s_index_aae1cb5f2330245c5f82c834a4a077fab} 
+BSSIndex\+::\+BSSIndex (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_b_s_s_index_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_b_s_s_index_a1d6298870fd94c54ee3e10ec61450364}\index{BSSIndex@{BSSIndex}!build@{build}}
+\index{build@{build}!BSSIndex@{BSSIndex}}
+\doxysubsubsection{\texorpdfstring{build()}{build()}}
+{\footnotesize\ttfamily \label{class_b_s_s_index_a1d6298870fd94c54ee3e10ec61450364} 
+void BSSIndex\+::build (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_b_s_s_file}{BSSFile}} \&}]{bss\+File}{}\end{DoxyParamCaption})}
+
+
+
+Builds the index by scanning all blocks in the BSS file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bss\+File} & Reference to an open \doxylink{class_b_s_s_file}{BSSFile}.\\
+\hline
+{\em bss\+File} & The opened BSS file to index \\
+\hline
+\end{DoxyParams}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_b_s_s_index_a1d6298870fd94c54ee3e10ec61450364_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_b_s_s_index_a8defe186570ed505951725cca0872c01}\index{BSSIndex@{BSSIndex}!dump@{dump}}
+\index{dump@{dump}!BSSIndex@{BSSIndex}}
+\doxysubsubsection{\texorpdfstring{dump()}{dump()}}
+{\footnotesize\ttfamily \label{class_b_s_s_index_a8defe186570ed505951725cca0872c01} 
+void BSSIndex\+::dump (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os}{}\end{DoxyParamCaption}) const}
+
+
+
+Prints the index contents. 
+
+Dumps the index contents to an output stream.
+
+
+\begin{DoxyParams}{Parameters}
+{\em os} & Output stream.\\
+\hline
+{\em os} & The output stream \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_b_s_s_index_affa924e1972967f04d69ec7535f46817}\index{BSSIndex@{BSSIndex}!findRBN@{findRBN}}
+\index{findRBN@{findRBN}!BSSIndex@{BSSIndex}}
+\doxysubsubsection{\texorpdfstring{findRBN()}{findRBN()}}
+{\footnotesize\ttfamily \label{class_b_s_s_index_affa924e1972967f04d69ec7535f46817} 
+int BSSIndex\+::find\+RBN (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key}{}\end{DoxyParamCaption}) const}
+
+
+
+Finds the RBN of the block that may contain the given key. 
+
+Finds the RBN of the block that might contain the given key.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Search key. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+RBN or -\/1 if not found.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to search for \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+RBN of the block, or -\/1 if not found 
+\end{DoxyReturn}
+\Hypertarget{class_b_s_s_index_a0a89f67fea3a5364e1c2241c288d7d66}\index{BSSIndex@{BSSIndex}!read@{read}}
+\index{read@{read}!BSSIndex@{BSSIndex}}
+\doxysubsubsection{\texorpdfstring{read()}{read()}}
+{\footnotesize\ttfamily \label{class_b_s_s_index_a0a89f67fea3a5364e1c2241c288d7d66} 
+bool BSSIndex\+::read (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Reads the index from a binary file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Input index filename. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True on success.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & The index file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true on success 
+\end{DoxyReturn}
+\Hypertarget{class_b_s_s_index_acec341c2e4787db8926ff5a5ac5d847a}\index{BSSIndex@{BSSIndex}!write@{write}}
+\index{write@{write}!BSSIndex@{BSSIndex}}
+\doxysubsubsection{\texorpdfstring{write()}{write()}}
+{\footnotesize\ttfamily \label{class_b_s_s_index_acec341c2e4787db8926ff5a5ac5d847a} 
+bool BSSIndex\+::write (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename}{}\end{DoxyParamCaption}) const}
+
+
+
+Writes the index to a binary file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Output index filename. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True on success.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & The index file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true on success 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+headers/\mbox{\hyperlink{_b_s_s_index_8h}{BSSIndex.\+h}}\item 
+src/\mbox{\hyperlink{_b_s_s_index_8cpp}{BSSIndex.\+cpp}}\end{DoxyCompactItemize}

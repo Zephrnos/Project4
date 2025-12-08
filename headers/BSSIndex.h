@@ -1,3 +1,7 @@
+/**
+ * @file BSSIndex.h
+ * @brief Declares BSSIndex, an index structure for locating blocks in the BSS file.
+ */
 #ifndef BSSINDEX_H
 #define BSSINDEX_H
 
@@ -22,19 +26,37 @@ class BSSIndex {
 public:
     BSSIndex() = default;
 
-    // Builds the index by scanning all blocks in the BSS file
+    /**
+     * @brief Builds the index by scanning all blocks in the BSS file.
+     * @param bssFile Reference to an open BSSFile.
+     */
     void build(BSSFile& bssFile);
 
-    // Finds the RBN of the block that might contain the given key
+    /**
+     * @brief Finds the RBN of the block that may contain the given key.
+     * @param key Search key.
+     * @return RBN or -1 if not found.
+     */
     int findRBN(const std::string& key) const;
 
-    // Writes the index to a binary file
+    /**
+     * @brief Writes the index to a binary file.
+     * @param filename Output index filename.
+     * @return True on success.
+     */
     bool write(const std::string& filename) const;
 
-    // Reads the index from a binary file
+    /**
+     * @brief Reads the index from a binary file.
+     * @param filename Input index filename.
+     * @return True on success.
+     */
     bool read(const std::string& filename);
 
-    // Dumps the index contents to an output stream
+    /**
+     * @brief Prints the index contents.
+     * @param os Output stream.
+     */
     void dump(std::ostream& os) const;
 
 private:

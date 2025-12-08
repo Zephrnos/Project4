@@ -1,0 +1,149 @@
+\doxysection{BTree\+Index\+Block.\+h}
+\hypertarget{_b_tree_index_block_8h_source}{}\label{_b_tree_index_block_8h_source}\index{headers/BTreeIndexBlock.h@{headers/BTreeIndexBlock.h}}
+\mbox{\hyperlink{_b_tree_index_block_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ BTREE\_INDEX\_BLOCK\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ BTREE\_INDEX\_BLOCK\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <cstring>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_b_tree_index_block_a4e5a186f1c730cb71df0637bbf4e7229}{BTreeIndexBlock}}\ \{}
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_b_tree_index_block_1_1_index_entry}{IndexEntry}}\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ std::string\ \mbox{\hyperlink{struct_b_tree_index_block_1_1_index_entry_a74ad19f8f75d12f86b05774bbaa10f09}{key}};\ \textcolor{comment}{//\ The\ largest\ key\ in\ the\ child\ block}}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_b_tree_index_block_1_1_index_entry_a1147fba7dbcc8bf0b16e330b3605baa6}{rbn}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ RBN\ of\ the\ child\ block}}
+\DoxyCodeLine{00026\ \ \ \ \ \};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{class_b_tree_index_block_a4e5a186f1c730cb71df0637bbf4e7229}{BTreeIndexBlock}}(uint32\_t\ bSize\ =\ 512)\ :\ blockSize(bSize)\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ buffer\ =\ \textcolor{keyword}{new}\ \textcolor{keywordtype}{char}[blockSize];}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_b_tree_index_block_a69828520a3731fe0fe21ead7da236fa3}{clear}}();}
+\DoxyCodeLine{00035\ \ \ \ \ \}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{class_b_tree_index_block_a49d59102a584e1c0e69cdc3b1b120fc4}{\string~BTreeIndexBlock}}()\ \{}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}[]\ buffer;}
+\DoxyCodeLine{00040\ \ \ \ \ \}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_tree_index_block_a69828520a3731fe0fe21ead7da236fa3}{clear}}()\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ std::memset(buffer,\ 0,\ blockSize);}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ entries.clear();}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Set\ type\ to\ 'I'\ for\ Index\ in\ the\ first\ byte\ (or\ use\ a\ header\ struct\ like\ BSSBlock)}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ For\ simplicity,\ we\ assume\ we\ just\ pack\ entries\ directly\ after\ a\ count.}}
+\DoxyCodeLine{00048\ \ \ \ \ \}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_b_tree_index_block_a8d22178c719d6521a14e0fc6184c1867}{addEntry}}(\textcolor{keyword}{const}\ std::string\&\ key,\ \textcolor{keywordtype}{int}\ rbn)\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Calculate\ size:\ 4\ bytes\ (global\ count)\ +\ existing\ entries\ +\ new\ entry}}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Entry\ size\ =\ 5\ (Zip)\ +\ 4\ (int)\ =\ 9\ bytes}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ entrySize\ =\ 5\ +\ \textcolor{keyword}{sizeof}(int);}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ currentSize\ =\ \textcolor{keyword}{sizeof}(uint32\_t)\ +\ (entries.size()\ *\ entrySize);}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (currentSize\ +\ entrySize\ >\ blockSize)\ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \textcolor{comment}{//\ Block\ is\ full}}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ entries.push\_back(\{key,\ rbn\});}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00068\ \ \ \ \ \}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_b_tree_index_block_ad54244e16637a41b0e181d3fafc3ed6d}{search}}(\textcolor{keyword}{const}\ std::string\&\ searchKey)\ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Linear\ search\ (or\ binary\ search)\ through\ entries}}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ In\ B+\ Tree,\ we\ look\ for\ the\ first\ key\ >=\ searchKey}}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ entry\ :\ entries)\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (entry.key\ >=\ searchKey)\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ entry.rbn;}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ greater\ than\ all,\ typically\ return\ the\ last\ pointer\ in\ a\ real\ B-\/tree,}}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ but\ for\ this\ static\ build,\ the\ last\ key\ is\ the\ "{}infinity"{}\ key\ for\ that\ subtree.}}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!entries.empty())\ \textcolor{keywordflow}{return}\ entries.back().rbn;}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00087\ \ \ \ \ \}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_tree_index_block_a47e161fcc55cd795adc45a6eebb84011}{pack}}()\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ std::memset(buffer,\ 0,\ blockSize);}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}*\ ptr\ =\ buffer;}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 1.\ Write\ Entry\ Count}}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ uint32\_t\ count\ =\ entries.size();}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ std::memcpy(ptr,\ \&count,\ \textcolor{keyword}{sizeof}(uint32\_t));}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ ptr\ +=\ \textcolor{keyword}{sizeof}(uint32\_t);}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 2.\ Write\ Entries}}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ entry\ :\ entries)\ \{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Write\ Key\ (Fixed\ 5\ bytes)}}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ k\ =\ entry.key;}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (k.length()\ >\ 5)\ k\ =\ k.substr(0,\ 5);}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (k.length()\ <\ 5)\ k.append(5\ -\/\ k.length(),\ \textcolor{charliteral}{'\ '});}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ std::memcpy(ptr,\ k.c\_str(),\ 5);}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ ptr\ +=\ 5;}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Write\ RBN}}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ std::memcpy(ptr,\ \&entry.rbn,\ \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{int}));}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ ptr\ +=\ \textcolor{keyword}{sizeof}(int);}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00113\ \ \ \ \ \}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_tree_index_block_ab4c1ebe33d9ff936aa8088a941edfe4e}{unpack}}()\ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ entries.clear();}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}*\ ptr\ =\ buffer;}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 1.\ Read\ Count}}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ uint32\_t\ count;}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ std::memcpy(\&count,\ ptr,\ \textcolor{keyword}{sizeof}(uint32\_t));}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ ptr\ +=\ \textcolor{keyword}{sizeof}(uint32\_t);}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 2.\ Read\ Entries}}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (uint32\_t\ i\ =\ 0;\ i\ <\ count;\ ++i)\ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Read\ Key}}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ kBuffer[6];\ }
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ std::memcpy(kBuffer,\ ptr,\ 5);}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ kBuffer[5]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ key(kBuffer);}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ ptr\ +=\ 5;}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Read\ RBN}}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ rbn;}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ std::memcpy(\&rbn,\ ptr,\ \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{int}));}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ ptr\ +=\ \textcolor{keyword}{sizeof}(int);}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ entries.push\_back(\{key,\ rbn\});}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00141\ \ \ \ \ \}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_b_tree_index_block_a1aa3b64be47679a5a95d985e9cc4dda9}{write}}(std::fstream\&\ file,\ \textcolor{keywordtype}{int}\ rbn)\ \{}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_b_tree_index_block_a47e161fcc55cd795adc45a6eebb84011}{pack}}();\ \textcolor{comment}{//\ Ensure\ buffer\ is\ up\ to\ date}}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ file.seekp((\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})rbn\ *\ blockSize,\ std::ios::beg);}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ file.write(buffer,\ blockSize);}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ file.good();}
+\DoxyCodeLine{00154\ \ \ \ \ \}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_b_tree_index_block_a157d43493beb6106e974b6554be18b02}{read}}(std::fstream\&\ file,\ \textcolor{keywordtype}{int}\ rbn)\ \{}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ file.seekg((\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})rbn\ *\ blockSize,\ std::ios::beg);}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ file.read(buffer,\ blockSize);}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (file.good())\ \{}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_b_tree_index_block_ab4c1ebe33d9ff936aa8088a941edfe4e}{unpack}}();}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00170\ \ \ \ \ \}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00176\ \ \ \ \ std::string\ \mbox{\hyperlink{class_b_tree_index_block_a4384416e5e22cb2d2cbfbe665a0a6f0d}{getHighestKey}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (entries.empty())\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ entries.back().key;}
+\DoxyCodeLine{00179\ \ \ \ \ \}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00182\ \ \ \ \ uint32\_t\ blockSize;}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordtype}{char}*\ buffer;}
+\DoxyCodeLine{00184\ \ \ \ \ std::vector<IndexEntry>\ entries;}
+\DoxyCodeLine{00185\ \};}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

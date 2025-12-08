@@ -1,0 +1,136 @@
+\doxysection{BSSFile\+Header.\+h}
+\hypertarget{_b_s_s_file_header_8h_source}{}\label{_b_s_s_file_header_8h_source}\index{headers/BSSFileHeader.h@{headers/BSSFileHeader.h}}
+\mbox{\hyperlink{_b_s_s_file_header_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ BSSFILEHEADER\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ BSSFILEHEADER\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <cstring>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_b_s_s_file_header_abe9cca05774c9d9153bec2579af94faf}{BSSFileHeader}}\ \{}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ rootRBN;}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{class_b_s_s_file_header_abe9cca05774c9d9153bec2579af94faf}{BSSFileHeader}}(uint32\_t\ bSize\ =\ 512):\ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ version(1),\ headerRecordSize(sizeof(\mbox{\hyperlink{class_b_s_s_file_header_abe9cca05774c9d9153bec2579af94faf}{BSSFileHeader}})),}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ blockSize(bSize),\ minBlockCapacity(50),\ recordCount(0),}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ blockCount(0),\ listHeadRBN(-\/1),\ availHeadRBN(-\/1),\ }
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ rootRBN(0),\ \textcolor{comment}{//\ INITIALIZE\ ROOT\ RBN}}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ stale(false),}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ recordSizeFieldBytes(4),\ sizeFormatType(\textcolor{stringliteral}{'B'}),}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ fieldCount(6),\ primaryKeyFieldIndex(0)}
+\DoxyCodeLine{00037\ \ \ \ \ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ memset(fileStructureType,\ 0,\ \textcolor{keyword}{sizeof}(fileStructureType));}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ strncpy(fileStructureType,\ \textcolor{stringliteral}{"{}BSS\_COMMA\_LEN\_IND"{}},\ \textcolor{keyword}{sizeof}(fileStructureType)\ -\/\ 1);}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ std::memset(indexFileName,\ 0,\ \textcolor{keyword}{sizeof}(indexFileName));}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ std::strncpy(indexFileName,\ \textcolor{stringliteral}{"{}data/zip\_bss.idx"{}},\ \textcolor{keyword}{sizeof}(indexFileName)\ -\/\ 1);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ std::memset(fieldNames,\ \ \ 0,\ \textcolor{keyword}{sizeof}(fieldNames));}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ std::memset(fieldTypes,\ \ \ 0,\ \textcolor{keyword}{sizeof}(fieldTypes));}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ std::memset(fieldFormats,\ 0,\ \textcolor{keyword}{sizeof}(fieldFormats));}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ setFieldSchema(0,\ \textcolor{stringliteral}{"{}ZipCode"{}},\ \ \ \textcolor{stringliteral}{"{}CHAR"{}},\ \ \ \textcolor{stringliteral}{"{}TEXT"{}});}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ setFieldSchema(1,\ \textcolor{stringliteral}{"{}PlaceName"{}},\ \textcolor{stringliteral}{"{}CHAR"{}},\ \ \ \textcolor{stringliteral}{"{}TEXT"{}});}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ setFieldSchema(2,\ \textcolor{stringliteral}{"{}State"{}},\ \ \ \ \ \textcolor{stringliteral}{"{}CHAR"{}},\ \ \ \textcolor{stringliteral}{"{}TEXT"{}});}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ setFieldSchema(3,\ \textcolor{stringliteral}{"{}County"{}},\ \ \ \ \textcolor{stringliteral}{"{}CHAR"{}},\ \ \ \textcolor{stringliteral}{"{}TEXT"{}});}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ setFieldSchema(4,\ \textcolor{stringliteral}{"{}Latitude"{}},\ \ \textcolor{stringliteral}{"{}DOUBLE"{}},\ \textcolor{stringliteral}{"{}NUMERIC"{}});}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ setFieldSchema(5,\ \textcolor{stringliteral}{"{}Longitude"{}},\ \textcolor{stringliteral}{"{}DOUBLE"{}},\ \textcolor{stringliteral}{"{}NUMERIC"{}});}
+\DoxyCodeLine{00054\ \ \ \ \ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_b_s_s_file_header_ac0e0a2aa3b60f9910a114bb4f6b3b934}{write}}(std::fstream\&\ file)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ file.seekp(0,\ std::ios::beg);}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ writeSize\ =\ (\textcolor{keyword}{sizeof}(\mbox{\hyperlink{class_b_s_s_file_header_abe9cca05774c9d9153bec2579af94faf}{BSSFileHeader}})\ <\ blockSize)\ ?\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{class_b_s_s_file_header_abe9cca05774c9d9153bec2579af94faf}{BSSFileHeader}})\ :\ blockSize;}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ file.write(\textcolor{keyword}{reinterpret\_cast<}\textcolor{keyword}{const\ }\textcolor{keywordtype}{char}*\textcolor{keyword}{>}(\textcolor{keyword}{this}),\ writeSize);}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (writeSize\ <\ blockSize)\ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<char>\ padding(blockSize\ -\/\ writeSize,\ 0);}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ file.write(padding.data(),\ padding.size());}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ file.good();}
+\DoxyCodeLine{00071\ \ \ \ \ \}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_b_s_s_file_header_ab9981042833b34b906c73486d5188a13}{read}}(std::fstream\&\ file)\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ file.seekg(0,\ std::ios::beg);}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ file.read(\textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{char}*\textcolor{keyword}{>}(\textcolor{keyword}{this}),\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{class_b_s_s_file_header_abe9cca05774c9d9153bec2579af94faf}{BSSFileHeader}}));}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ file.good();}
+\DoxyCodeLine{00082\ \ \ \ \ \}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Accessors\ and\ Mutators\ -\/-\/-\/}}
+\DoxyCodeLine{00085\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_b_s_s_file_header_ad1f8a46ef398744d8d266e7315517725}{getBlockSize}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ blockSize;\ \}}
+\DoxyCodeLine{00086\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_b_s_s_file_header_a4cb057579f3c7a7fc809690aed686c5f}{getRecordCount}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ recordCount;\ \}}
+\DoxyCodeLine{00087\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_b_s_s_file_header_a69281ab3f11f5ed59bd6ba1585c172d7}{getBlockCount}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ blockCount;\ \}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_b_s_s_file_header_ac128b948338818a44fd9a398d5820b2c}{getListHeadRBN}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ listHeadRBN;\ \}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_b_s_s_file_header_a19a2a8180890b627174e24a76c037d5c}{getAvailHeadRBN}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ availHeadRBN;\ \}}
+\DoxyCodeLine{00090\ \ \ \ \ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_b_s_s_file_header_aefe5708f7c23327a8cea21ffc1f9f86e}{getRootRBN}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ rootRBN;\ \}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_file_header_ad7655ec1b83a392536e36c2f95040be4}{setRootRBN}}(\textcolor{keywordtype}{int}\ rbn)\ \{\ rootRBN\ =\ rbn;\ \}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_file_header_a9a34d2c00e558af452d4f7da0cd4a61a}{setRecordCount}}(uint32\_t\ count)\ \{\ recordCount\ =\ count;\ \}}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_file_header_ab5cf03292148b705e297140c5bb33608}{setBlockCount}}(uint32\_t\ count)\ \{\ blockCount\ =\ count;\ \}}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_file_header_ac87b9b0d99eff6a27fbb3ae5b451c3c3}{setListHeadRBN}}(\textcolor{keywordtype}{int}\ rbn)\ \{\ listHeadRBN\ =\ rbn;\ \}}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_file_header_a98b54718a4c63770acb355b408c0f014}{setAvailHeadRBN}}(\textcolor{keywordtype}{int}\ rbn)\ \{\ availHeadRBN\ =\ rbn;\ \}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00101\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_b_s_s_file_header_a044bcfd387e0e8ce72f6aeb568f26784}{getRecordSizeFieldBytes}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ recordSizeFieldBytes;\ \}}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_file_header_a25b20193ce29d9c1011844ca8d388f57}{setRecordSizeFieldBytes}}(uint32\_t\ v)\ \{\ recordSizeFieldBytes\ =\ v;\ \}}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{class_b_s_s_file_header_aa60a5a665e6279282bdb6f8a649250e9}{getSizeFormatType}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ sizeFormatType;\ \}}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_file_header_a359a26627c53b0bc89023a319d08d08f}{setSizeFormatType}}(\textcolor{keywordtype}{char}\ t)\ \{\ sizeFormatType\ =\ t;\ \}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ std::string\ \mbox{\hyperlink{class_b_s_s_file_header_a72f12ddd84ac019e4b6b81fc62008d4a}{getIndexFileName}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ std::string(indexFileName);\ \}}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_file_header_aaff4ad8bd002f9630e2361159e68293c}{setIndexFileName}}(\textcolor{keyword}{const}\ std::string\&\ name)\ \{}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ std::memset(indexFileName,\ 0,\ \textcolor{keyword}{sizeof}(indexFileName));}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ std::strncpy(indexFileName,\ name.c\_str(),\ \textcolor{keyword}{sizeof}(indexFileName)\ -\/\ 1);}
+\DoxyCodeLine{00110\ \ \ \ \ \}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_b_s_s_file_header_a8e9478ba1897a1285549a8da40fde129}{getFieldCount}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ fieldCount;\ \}}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \mbox{\hyperlink{class_b_s_s_file_header_ab4e8e327983864a4a89d495a241328e5}{setFieldCount}}(uint16\_t\ c)\ \{\ fieldCount\ =\ c;\ \}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \ \ \ \ std::string\ \mbox{\hyperlink{class_b_s_s_file_header_a78b62c69e6966d21eeb87dabcb7c92b9}{getFieldName}}(uint16\_t\ i)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ (i\ <\ fieldCount)\ ?\ std::string(fieldNames[i])\ :\ \textcolor{stringliteral}{"{}"{}};\ \}}
+\DoxyCodeLine{00116\ \ \ \ \ std::string\ \mbox{\hyperlink{class_b_s_s_file_header_a69dfcb9191ad4b81ef9fd0d0fa75fa5f}{getFieldType}}(uint16\_t\ i)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ (i\ <\ fieldCount)\ ?\ std::string(fieldTypes[i])\ :\ \textcolor{stringliteral}{"{}"{}};\ \}}
+\DoxyCodeLine{00117\ \ \ \ \ std::string\ \mbox{\hyperlink{class_b_s_s_file_header_a66247dcf1aa838b8ae4c4205244200a2}{getFieldFormat}}(uint16\_t\ i)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ (i\ <\ fieldCount)\ ?\ std::string(fieldFormats[i])\ :\ \textcolor{stringliteral}{"{}"{}};\ \}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_b_s_s_file_header_ad5d2545ebe8e68b2fe01b43c1458765b}{getPrimaryKeyFieldIndex}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ primaryKeyFieldIndex;\ \}}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \mbox{\hyperlink{class_b_s_s_file_header_ac272998f2a89cc89d1660f32ff81c579}{setPrimaryKeyFieldIndex}}(uint16\_t\ idx)\ \{\ primaryKeyFieldIndex\ =\ idx;\ \}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{void}\ setFieldSchema(uint16\_t\ i,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ type,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ format)\ \{}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ >=\ 6)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ std::strncpy(fieldNames[i],\ \ \ name,\ \ \ \textcolor{keyword}{sizeof}(fieldNames[i])\ \ \ -\/\ 1);}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ std::strncpy(fieldTypes[i],\ \ \ type,\ \ \ \textcolor{keyword}{sizeof}(fieldTypes[i])\ \ \ -\/\ 1);}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ std::strncpy(fieldFormats[i],\ format,\ \textcolor{keyword}{sizeof}(fieldFormats[i])\ -\/\ 1);}
+\DoxyCodeLine{00135\ \ \ \ \ \}}
+\DoxyCodeLine{00136\ \ \ \ \ }
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordtype}{char}\ fileStructureType[32];}
+\DoxyCodeLine{00138\ \ \ \ \ uint32\_t\ version;}
+\DoxyCodeLine{00139\ \ \ \ \ uint32\_t\ headerRecordSize;}
+\DoxyCodeLine{00140\ \ \ \ \ uint32\_t\ blockSize;}
+\DoxyCodeLine{00141\ \ \ \ \ uint32\_t\ minBlockCapacity;}
+\DoxyCodeLine{00142\ \ \ \ \ uint32\_t\ recordCount;}
+\DoxyCodeLine{00143\ \ \ \ \ uint32\_t\ blockCount;}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{int}\ listHeadRBN;}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{int}\ availHeadRBN;}
+\DoxyCodeLine{00146\ \ \ \ \ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{int}\ rootRBN;\ \textcolor{comment}{//\ NEW\ FIELD\ FOR\ B+\ TREE\ ROOT}}
+\DoxyCodeLine{00148\ \ \ \ \ }
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordtype}{bool}\ stale;}
+\DoxyCodeLine{00150\ \ \ \ \ uint32\_t\ recordSizeFieldBytes;}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordtype}{char}\ \ \ \ \ sizeFormatType;}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{char}\ \ \ \ \ indexFileName[64];}
+\DoxyCodeLine{00153\ \ \ \ \ uint16\_t\ fieldCount;}
+\DoxyCodeLine{00154\ \ \ \ \ uint16\_t\ primaryKeyFieldIndex;}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordtype}{char}\ fieldNames[6][32];}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{char}\ fieldTypes[6][16];}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordtype}{char}\ fieldFormats[6][16];}
+\DoxyCodeLine{00158\ \};}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ BSSFILEHEADER\_H}}
+
+\end{DoxyCode}

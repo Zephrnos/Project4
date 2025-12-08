@@ -1,0 +1,55 @@
+\doxysection{BSSBlock.\+h}
+\hypertarget{_b_s_s_block_8h_source}{}\label{_b_s_s_block_8h_source}\index{headers/BSSBlock.h@{headers/BSSBlock.h}}
+\mbox{\hyperlink{_b_s_s_block_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ BSSBLOCK\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ BSSBLOCK\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <cstring>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_zip_code_record_buffer_8h}{ZipCodeRecordBuffer.h}}"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_b_s_s_block_ab792d34483eacd86d3da12e9c2301eba}{BSSBlock}}\ \{}
+\DoxyCodeLine{00024\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ This\ internal\ struct\ defines\ the\ block-\/level\ header}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_b_s_s_block_1_1_block_header}{BlockHeader}}\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_b_s_s_block_1_1_block_header_a6b949aba5db0d3cbd2333a4db89004f9}{recordCount}};}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_b_s_s_block_1_1_block_header_a8cd8a8efd4c876f2e2394a06cb7248c7}{successorRBN}};}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_b_s_s_block_1_1_block_header_afb7fa49f636f88996dd24badef10b0c0}{predecessorRBN}};}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{struct_b_s_s_block_1_1_block_header_ae23e854a8d239ec86af81a7bac956c3d}{blockType}};\ \textcolor{comment}{//\ 'A'\ =\ Active,\ 'V'\ =\ Avail,\ 'H'\ =\ Header\ (for\ RBN\ 0)}}
+\DoxyCodeLine{00031\ \ \ \ \ \};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{class_b_s_s_block_ab792d34483eacd86d3da12e9c2301eba}{BSSBlock}}(uint32\_t\ bSize\ =\ 512);}
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{class_b_s_s_block_a76d1debcf8e4fc49d0e812a97a5e24eb}{\string~BSSBlock}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_block_a44bfd4a71f2f453baf129c0c29505a6f}{clear}}();}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_b_s_s_block_a9d79120dc3e3aaa610142c6c908d15c4}{makeAvailBlock}}(\textcolor{keywordtype}{int}\ nextAvailRBN);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_b_s_s_block_ae3f3c6e0e572939c816a33522e1c53f0}{addRecord}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_zip_code_record_buffer}{ZipCodeRecordBuffer}}\&\ record);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_b_s_s_block_aa2f1ae246c08179f78a63b6b5ee88151}{read}}(std::fstream\&\ file,\ \textcolor{keywordtype}{int}\ rbn,\ uint32\_t\ bSize);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_b_s_s_block_a646ba86c7e831a603d6a5527b9adaf2c}{write}}(std::fstream\&\ file,\ \textcolor{keywordtype}{int}\ rbn)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00080\ \ \ \ \ std::vector<ZipCodeRecordBuffer>\ \mbox{\hyperlink{class_b_s_s_block_a7c30f6b36cd8606faaf83c4e82b72052}{unpackAllRecords}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00085\ \ \ \ \ std::string\ \mbox{\hyperlink{class_b_s_s_block_aed292edfa4d924c62945d43e088b8084}{getHighestKey}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ highestKey;\ \}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00090\ \ \ \ \ \mbox{\hyperlink{struct_b_s_s_block_1_1_block_header}{BlockHeader}}*\ \mbox{\hyperlink{class_b_s_s_block_a71db436273b44982c0905755381d9670}{getHeader}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{reinterpret\_cast<}\mbox{\hyperlink{struct_b_s_s_block_1_1_block_header}{BlockHeader}}*\textcolor{keyword}{>}(buffer);\ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00093\ \ \ \ \ uint32\_t\ blockSize;}
+\DoxyCodeLine{00094\ \ \ \ \ uint32\_t\ currentSize;\ \textcolor{comment}{//\ Current\ write\ position\ in\ buffer}}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{char}*\ buffer;\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ raw\ byte\ buffer}}
+\DoxyCodeLine{00096\ \ \ \ \ std::string\ highestKey;\ \textcolor{comment}{//\ Highest\ key\ in\ this\ block}}
+\DoxyCodeLine{00097\ \};}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ BSSBLOCK\_H}}
+
+\end{DoxyCode}

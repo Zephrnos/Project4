@@ -1,0 +1,167 @@
+\doxysection{Header\+Record\+Buffer Class Reference}
+\hypertarget{class_header_record_buffer}{}\label{class_header_record_buffer}\index{HeaderRecordBuffer@{HeaderRecordBuffer}}
+
+
+Manages a self-\/describing header record with schema and metadata.  
+
+
+
+
+{\ttfamily \#include $<$Header\+Buffer.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_header_record_buffer_a58c45d09aee8fd6110a8d6d11f421009}{write\+Header}} (std\+::ostream \&out)
+\begin{DoxyCompactList}\small\item\em Writes the header (size + payload) to an output stream. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_header_record_buffer_acde53f9c2e8ca6380e19f8e99d1f9fa1}{read\+Header}} (std\+::istream \&in)
+\begin{DoxyCompactList}\small\item\em Reads the header (size + payload) from an input stream. \end{DoxyCompactList}\item 
+uint64\+\_\+t \mbox{\hyperlink{class_header_record_buffer_a3c08995115016bcae56f76969e1d841f}{get\+Record\+Count}} () const
+\begin{DoxyCompactList}\small\item\em Gets the record count stored in the header. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{class_header_record_buffer_a09f4dde62f19976855b8a4ed8a7a2d31}{file\+Structure\+Type}} \mbox{[}16\mbox{]} = "{}ZIP\+\_\+\+CODE\+\_\+\+DATA"{}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_header_record_buffer_a7d75ff80e1de8a5b32660501b195ddb8}{version}} = 1
+\item 
+uint64\+\_\+t \mbox{\hyperlink{class_header_record_buffer_a67ea1dbeca0f1f5c185e2e8a6c5c2722}{record\+Count}} = 0
+\item 
+uint16\+\_\+t \mbox{\hyperlink{class_header_record_buffer_a5a94dfc19d742afcc09cbb8ec517e9a0}{primary\+Key\+Field\+Index}} = 0
+\item 
+std\+::string \mbox{\hyperlink{class_header_record_buffer_adebb8a589829c0a035351a20adfa8b6a}{index\+File\+Name}}
+\item 
+std\+::string \mbox{\hyperlink{class_header_record_buffer_aaed041b80424cbec223817d8dd393404}{creation\+Date}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{struct_field_schema}{Field\+Schema}} $>$ \mbox{\hyperlink{class_header_record_buffer_ab64edb817db2b6a0a9d996aa77d05282}{fields}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages a self-\/describing header record with schema and metadata. 
+
+\label{doc-func-members}
+\Hypertarget{class_header_record_buffer_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_header_record_buffer_a3c08995115016bcae56f76969e1d841f}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!getRecordCount@{getRecordCount}}
+\index{getRecordCount@{getRecordCount}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{getRecordCount()}{getRecordCount()}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_a3c08995115016bcae56f76969e1d841f} 
+uint64\+\_\+t Header\+Record\+Buffer\+::get\+Record\+Count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the record count stored in the header. 
+
+\begin{DoxyReturn}{Returns}
+Number of records. 
+\end{DoxyReturn}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=306pt]{class_header_record_buffer_a3c08995115016bcae56f76969e1d841f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_header_record_buffer_acde53f9c2e8ca6380e19f8e99d1f9fa1}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!readHeader@{readHeader}}
+\index{readHeader@{readHeader}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{readHeader()}{readHeader()}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_acde53f9c2e8ca6380e19f8e99d1f9fa1} 
+bool Header\+Record\+Buffer\+::read\+Header (\begin{DoxyParamCaption}\item[{std\+::istream \&}]{in}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Reads the header (size + payload) from an input stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Input stream. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True on success. 
+\end{DoxyReturn}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_header_record_buffer_acde53f9c2e8ca6380e19f8e99d1f9fa1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_header_record_buffer_a58c45d09aee8fd6110a8d6d11f421009}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!writeHeader@{writeHeader}}
+\index{writeHeader@{writeHeader}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{writeHeader()}{writeHeader()}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_a58c45d09aee8fd6110a8d6d11f421009} 
+void Header\+Record\+Buffer\+::write\+Header (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Writes the header (size + payload) to an output stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & Output stream. \\
+\hline
+\end{DoxyParams}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_header_record_buffer_a58c45d09aee8fd6110a8d6d11f421009_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_header_record_buffer_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_header_record_buffer_aaed041b80424cbec223817d8dd393404}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!creationDate@{creationDate}}
+\index{creationDate@{creationDate}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{creationDate}{creationDate}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_aaed041b80424cbec223817d8dd393404} 
+std\+::string Header\+Record\+Buffer\+::creation\+Date}
+
+\Hypertarget{class_header_record_buffer_ab64edb817db2b6a0a9d996aa77d05282}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!fields@{fields}}
+\index{fields@{fields}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{fields}{fields}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_ab64edb817db2b6a0a9d996aa77d05282} 
+std\+::vector$<$\mbox{\hyperlink{struct_field_schema}{Field\+Schema}}$>$ Header\+Record\+Buffer\+::fields}
+
+\Hypertarget{class_header_record_buffer_a09f4dde62f19976855b8a4ed8a7a2d31}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!fileStructureType@{fileStructureType}}
+\index{fileStructureType@{fileStructureType}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{fileStructureType}{fileStructureType}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_a09f4dde62f19976855b8a4ed8a7a2d31} 
+char Header\+Record\+Buffer\+::file\+Structure\+Type\mbox{[}16\mbox{]} = "{}ZIP\+\_\+\+CODE\+\_\+\+DATA"{}}
+
+\Hypertarget{class_header_record_buffer_adebb8a589829c0a035351a20adfa8b6a}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!indexFileName@{indexFileName}}
+\index{indexFileName@{indexFileName}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{indexFileName}{indexFileName}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_adebb8a589829c0a035351a20adfa8b6a} 
+std\+::string Header\+Record\+Buffer\+::index\+File\+Name}
+
+\Hypertarget{class_header_record_buffer_a5a94dfc19d742afcc09cbb8ec517e9a0}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!primaryKeyFieldIndex@{primaryKeyFieldIndex}}
+\index{primaryKeyFieldIndex@{primaryKeyFieldIndex}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{primaryKeyFieldIndex}{primaryKeyFieldIndex}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_a5a94dfc19d742afcc09cbb8ec517e9a0} 
+uint16\+\_\+t Header\+Record\+Buffer\+::primary\+Key\+Field\+Index = 0}
+
+\Hypertarget{class_header_record_buffer_a67ea1dbeca0f1f5c185e2e8a6c5c2722}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!recordCount@{recordCount}}
+\index{recordCount@{recordCount}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{recordCount}{recordCount}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_a67ea1dbeca0f1f5c185e2e8a6c5c2722} 
+uint64\+\_\+t Header\+Record\+Buffer\+::record\+Count = 0}
+
+\Hypertarget{class_header_record_buffer_a7d75ff80e1de8a5b32660501b195ddb8}\index{HeaderRecordBuffer@{HeaderRecordBuffer}!version@{version}}
+\index{version@{version}!HeaderRecordBuffer@{HeaderRecordBuffer}}
+\doxysubsubsection{\texorpdfstring{version}{version}}
+{\footnotesize\ttfamily \label{class_header_record_buffer_a7d75ff80e1de8a5b32660501b195ddb8} 
+uint32\+\_\+t Header\+Record\+Buffer\+::version = 1}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+headers/\mbox{\hyperlink{_header_buffer_8h}{Header\+Buffer.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,463 @@
+\begin{theindex}
+
+  \item {\texorpdfstring{$\sim$}{\string~}BSSBlock}
+    \subitem {BSSBlock}, \hyperpage{10}
+  \item {\texorpdfstring{$\sim$}{\string~}BTreeIndexBlock}
+    \subitem {BTreeIndexBlock}, \hyperpage{38}
+
+  \indexspace
+
+  \item {addEntry}
+    \subitem {BTreeIndexBlock}, \hyperpage{38}
+  \item {addRecord}
+    \subitem {BSSBlock}, \hyperpage{11}
+    \subitem {BSSFile}, \hyperpage{18}
+  \item {addToAvailList}
+    \subitem {BSSFile}, \hyperpage{18}
+
+  \indexspace
+
+  \item {BINARY\_DATA\_FILE}
+    \subitem {main.cpp}, \hyperpage{91}
+  \item {binaryToCSV}
+    \subitem {convertCSV.cpp}, \hyperpage{86}
+    \subitem {convertCSV.h}, \hyperpage{71}
+  \item {blockType}
+    \subitem {BSSBlock::BlockHeader}, \hyperpage{5}
+  \item {BPlusTree}, \hyperpage{6}
+    \subitem {BPlusTree}, \hyperpage{6}
+    \subitem {build}, \hyperpage{6}
+    \subitem {dumpTree}, \hyperpage{7}
+    \subitem {search}, \hyperpage{8}
+  \item {BSS\_FILE}
+    \subitem {main.cpp}, \hyperpage{91}
+  \item {BSSBlock}, \hyperpage{9}
+    \subitem {\texorpdfstring{$\sim$}{\string~}BSSBlock}, 
+		\hyperpage{10}
+    \subitem {addRecord}, \hyperpage{11}
+    \subitem {BSSBlock}, \hyperpage{10}
+    \subitem {clear}, \hyperpage{12}
+    \subitem {getHeader}, \hyperpage{12}
+    \subitem {getHighestKey}, \hyperpage{13}
+    \subitem {makeAvailBlock}, \hyperpage{13}
+    \subitem {read}, \hyperpage{14}
+    \subitem {unpackAllRecords}, \hyperpage{15}
+    \subitem {write}, \hyperpage{16}
+  \item {BSSBlock::BlockHeader}, \hyperpage{5}
+    \subitem {blockType}, \hyperpage{5}
+    \subitem {predecessorRBN}, \hyperpage{5}
+    \subitem {recordCount}, \hyperpage{5}
+    \subitem {successorRBN}, \hyperpage{5}
+  \item {BSSFile}, \hyperpage{17}
+    \subitem {addRecord}, \hyperpage{18}
+    \subitem {addToAvailList}, \hyperpage{18}
+    \subitem {BSSFile}, \hyperpage{18}
+    \subitem {close}, \hyperpage{19}
+    \subitem {create}, \hyperpage{19}
+    \subitem {deleteRecord}, \hyperpage{20}
+    \subitem {dumpLogical}, \hyperpage{21}
+    \subitem {dumpPhysical}, \hyperpage{21}
+    \subitem {getAvailBlock}, \hyperpage{22}
+    \subitem {getHeader}, \hyperpage{22}
+    \subitem {open}, \hyperpage{23}
+    \subitem {readBlock}, \hyperpage{23}
+    \subitem {writeBlock}, \hyperpage{24}
+    \subitem {writeHeader}, \hyperpage{25}
+  \item {BSSFileHeader}, \hyperpage{26}
+    \subitem {BSSFileHeader}, \hyperpage{27}
+    \subitem {getAvailHeadRBN}, \hyperpage{28}
+    \subitem {getBlockCount}, \hyperpage{28}
+    \subitem {getBlockSize}, \hyperpage{28}
+    \subitem {getFieldCount}, \hyperpage{29}
+    \subitem {getFieldFormat}, \hyperpage{29}
+    \subitem {getFieldName}, \hyperpage{29}
+    \subitem {getFieldType}, \hyperpage{29}
+    \subitem {getIndexFileName}, \hyperpage{29}
+    \subitem {getListHeadRBN}, \hyperpage{29}
+    \subitem {getPrimaryKeyFieldIndex}, \hyperpage{30}
+    \subitem {getRecordCount}, \hyperpage{30}
+    \subitem {getRecordSizeFieldBytes}, \hyperpage{30}
+    \subitem {getRootRBN}, \hyperpage{30}
+    \subitem {getSizeFormatType}, \hyperpage{30}
+    \subitem {read}, \hyperpage{31}
+    \subitem {setAvailHeadRBN}, \hyperpage{31}
+    \subitem {setBlockCount}, \hyperpage{31}
+    \subitem {setFieldCount}, \hyperpage{32}
+    \subitem {setIndexFileName}, \hyperpage{32}
+    \subitem {setListHeadRBN}, \hyperpage{32}
+    \subitem {setPrimaryKeyFieldIndex}, \hyperpage{32}
+    \subitem {setRecordCount}, \hyperpage{32}
+    \subitem {setRecordSizeFieldBytes}, \hyperpage{32}
+    \subitem {setRootRBN}, \hyperpage{32}
+    \subitem {setSizeFormatType}, \hyperpage{33}
+    \subitem {write}, \hyperpage{33}
+  \item {BSSIndex}, \hyperpage{34}
+    \subitem {BSSIndex}, \hyperpage{34}
+    \subitem {build}, \hyperpage{35}
+    \subitem {dump}, \hyperpage{35}
+    \subitem {findRBN}, \hyperpage{35}
+    \subitem {read}, \hyperpage{36}
+    \subitem {write}, \hyperpage{36}
+  \item {BTreeIndexBlock}, \hyperpage{37}
+    \subitem {\texorpdfstring{$\sim$}{\string~}BTreeIndexBlock}, 
+		\hyperpage{38}
+    \subitem {addEntry}, \hyperpage{38}
+    \subitem {BTreeIndexBlock}, \hyperpage{38}
+    \subitem {clear}, \hyperpage{39}
+    \subitem {getHighestKey}, \hyperpage{39}
+    \subitem {pack}, \hyperpage{39}
+    \subitem {read}, \hyperpage{40}
+    \subitem {search}, \hyperpage{41}
+    \subitem {unpack}, \hyperpage{41}
+    \subitem {write}, \hyperpage{41}
+  \item {BTreeIndexBlock::IndexEntry}, \hyperpage{46}
+    \subitem {key}, \hyperpage{47}
+    \subitem {rbn}, \hyperpage{47}
+  \item {build}
+    \subitem {BPlusTree}, \hyperpage{6}
+    \subitem {BSSIndex}, \hyperpage{35}
+  \item {buildIndex}
+    \subitem {IndexManager}, \hyperpage{47}
+
+  \indexspace
+
+  \item {clear}
+    \subitem {BSSBlock}, \hyperpage{12}
+    \subitem {BTreeIndexBlock}, \hyperpage{39}
+  \item {close}
+    \subitem {BSSFile}, \hyperpage{19}
+  \item {convertCSV.cpp}
+    \subitem {binaryToCSV}, \hyperpage{86}
+    \subitem {lenRead}, \hyperpage{86}
+    \subitem {processFile}, \hyperpage{86}
+  \item {convertCSV.h}
+    \subitem {binaryToCSV}, \hyperpage{71}
+    \subitem {lenRead}, \hyperpage{71}
+    \subitem {processFile}, \hyperpage{71}
+  \item {COUNTY\_LENGTH}
+    \subitem {ZipCodeRecordBuffer.h}, \hyperpage{80}
+  \item {create}
+    \subitem {BSSFile}, \hyperpage{19}
+  \item {creationDate}
+    \subitem {HeaderRecordBuffer}, \hyperpage{46}
+  \item {CSV\_FILE}
+    \subitem {main.cpp}, \hyperpage{91}
+
+  \indexspace
+
+  \item {DataType}
+    \subitem {HeaderBuffer.h}, \hyperpage{73}
+  \item {deleteRecord}
+    \subitem {BSSFile}, \hyperpage{20}
+  \item {DOUBLE}
+    \subitem {HeaderBuffer.h}, \hyperpage{73}
+  \item {dump}
+    \subitem {BSSIndex}, \hyperpage{35}
+  \item {dumpLogical}
+    \subitem {BSSFile}, \hyperpage{21}
+  \item {dumpPhysical}
+    \subitem {BSSFile}, \hyperpage{21}
+  \item {dumpTree}
+    \subitem {BPlusTree}, \hyperpage{7}
+
+  \indexspace
+
+  \item {ensureBinaryDataExists}
+    \subitem {main.cpp}, \hyperpage{89}
+
+  \indexspace
+
+  \item {fieldName}
+    \subitem {FieldSchema}, \hyperpage{43}
+  \item {fields}
+    \subitem {HeaderRecordBuffer}, \hyperpage{46}
+  \item {FieldSchema}, \hyperpage{42}
+    \subitem {fieldName}, \hyperpage{43}
+    \subitem {fieldType}, \hyperpage{43}
+    \subitem {read}, \hyperpage{43}
+    \subitem {write}, \hyperpage{43}
+  \item {fieldType}
+    \subitem {FieldSchema}, \hyperpage{43}
+  \item {fileStructureType}
+    \subitem {HeaderRecordBuffer}, \hyperpage{46}
+  \item {findOffset}
+    \subitem {IndexManager}, \hyperpage{48}
+  \item {findRBN}
+    \subitem {BSSIndex}, \hyperpage{35}
+  \item {FLOAT}
+    \subitem {HeaderBuffer.h}, \hyperpage{73}
+
+  \indexspace
+
+  \item {getAvailBlock}
+    \subitem {BSSFile}, \hyperpage{22}
+  \item {getAvailHeadRBN}
+    \subitem {BSSFileHeader}, \hyperpage{28}
+  \item {getBlockCount}
+    \subitem {BSSFileHeader}, \hyperpage{28}
+  \item {getBlockSize}
+    \subitem {BSSFileHeader}, \hyperpage{28}
+  \item {getCounty}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{50}
+  \item {getFieldCount}
+    \subitem {BSSFileHeader}, \hyperpage{29}
+  \item {getFieldFormat}
+    \subitem {BSSFileHeader}, \hyperpage{29}
+  \item {getFieldName}
+    \subitem {BSSFileHeader}, \hyperpage{29}
+  \item {getFieldType}
+    \subitem {BSSFileHeader}, \hyperpage{29}
+  \item {getHeader}
+    \subitem {BSSBlock}, \hyperpage{12}
+    \subitem {BSSFile}, \hyperpage{22}
+  \item {getHighestKey}
+    \subitem {BSSBlock}, \hyperpage{13}
+    \subitem {BTreeIndexBlock}, \hyperpage{39}
+  \item {getIndexFileName}
+    \subitem {BSSFileHeader}, \hyperpage{29}
+  \item {getLatitude}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{51}
+  \item {getListHeadRBN}
+    \subitem {BSSFileHeader}, \hyperpage{29}
+  \item {getLongitude}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{51}
+  \item {getPlaceName}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{51}
+  \item {getPrimaryKeyFieldIndex}
+    \subitem {BSSFileHeader}, \hyperpage{30}
+  \item {getRecordCount}
+    \subitem {BSSFileHeader}, \hyperpage{30}
+    \subitem {HeaderRecordBuffer}, \hyperpage{44}
+  \item {getRecordSizeFieldBytes}
+    \subitem {BSSFileHeader}, \hyperpage{30}
+  \item {getRootRBN}
+    \subitem {BSSFileHeader}, \hyperpage{30}
+  \item {getSizeFormatType}
+    \subitem {BSSFileHeader}, \hyperpage{30}
+  \item {getState}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{52}
+  \item {getZipCode}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{52}
+
+  \indexspace
+
+  \item {HeaderBuffer.h}
+    \subitem {DataType}, \hyperpage{73}
+    \subitem {DOUBLE}, \hyperpage{73}
+    \subitem {FLOAT}, \hyperpage{73}
+    \subitem {STRING}, \hyperpage{73}
+    \subitem {UINT32}, \hyperpage{73}
+  \item {HeaderRecordBuffer}, \hyperpage{44}
+    \subitem {creationDate}, \hyperpage{46}
+    \subitem {fields}, \hyperpage{46}
+    \subitem {fileStructureType}, \hyperpage{46}
+    \subitem {getRecordCount}, \hyperpage{44}
+    \subitem {indexFileName}, \hyperpage{46}
+    \subitem {primaryKeyFieldIndex}, \hyperpage{46}
+    \subitem {readHeader}, \hyperpage{44}
+    \subitem {recordCount}, \hyperpage{46}
+    \subitem {version}, \hyperpage{46}
+    \subitem {writeHeader}, \hyperpage{45}
+  \item {headers/BPlusTree.h}, \hyperpage{57, 58}
+  \item {headers/BSSBlock.h}, \hyperpage{58, 59}
+  \item {headers/BSSFile.h}, \hyperpage{60, 61}
+  \item {headers/BSSFileHeader.h}, \hyperpage{62, 63}
+  \item {headers/BSSIndex.h}, \hyperpage{65, 66}
+  \item {headers/BTreeIndexBlock.h}, \hyperpage{67, 68}
+  \item {headers/convertCSV.h}, \hyperpage{69}, \hyperpage{72}
+  \item {headers/HeaderBuffer.h}, \hyperpage{72}, \hyperpage{74}
+  \item {headers/IndexManager.h}, \hyperpage{75, 76}
+  \item {headers/readBinaryFile.h}, \hyperpage{77, 78}
+  \item {headers/ZipCodeRecordBuffer.h}, \hyperpage{79, 80}
+
+  \indexspace
+
+  \item {indexFileName}
+    \subitem {HeaderRecordBuffer}, \hyperpage{46}
+  \item {IndexManager}, \hyperpage{47}
+    \subitem {buildIndex}, \hyperpage{47}
+    \subitem {findOffset}, \hyperpage{48}
+    \subitem {readIndex}, \hyperpage{48}
+    \subitem {size}, \hyperpage{49}
+    \subitem {writeIndex}, \hyperpage{49}
+
+  \indexspace
+
+  \item {key}
+    \subitem {BTreeIndexBlock::IndexEntry}, \hyperpage{47}
+
+  \indexspace
+
+  \item {LAT\_LONG\_LENGTH}
+    \subitem {ZipCodeRecordBuffer.h}, \hyperpage{80}
+  \item {lenRead}
+    \subitem {convertCSV.cpp}, \hyperpage{86}
+    \subitem {convertCSV.h}, \hyperpage{71}
+
+  \indexspace
+
+  \item {main}
+    \subitem {main.cpp}, \hyperpage{89}
+  \item {main.cpp}
+    \subitem {BINARY\_DATA\_FILE}, \hyperpage{91}
+    \subitem {BSS\_FILE}, \hyperpage{91}
+    \subitem {CSV\_FILE}, \hyperpage{91}
+    \subitem {ensureBinaryDataExists}, \hyperpage{89}
+    \subitem {main}, \hyperpage{89}
+    \subitem {printUsage}, \hyperpage{90}
+    \subitem {searchByState}, \hyperpage{91}
+  \item {makeAvailBlock}
+    \subitem {BSSBlock}, \hyperpage{13}
+
+  \indexspace
+
+  \item {open}
+    \subitem {BSSFile}, \hyperpage{23}
+
+  \indexspace
+
+  \item {pack}
+    \subitem {BTreeIndexBlock}, \hyperpage{39}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{53}
+  \item {PLACE\_NAME\_LENGTH}
+    \subitem {ZipCodeRecordBuffer.h}, \hyperpage{80}
+  \item {predecessorRBN}
+    \subitem {BSSBlock::BlockHeader}, \hyperpage{5}
+  \item {primaryKeyFieldIndex}
+    \subitem {HeaderRecordBuffer}, \hyperpage{46}
+  \item {print}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{53}
+  \item {printUsage}
+    \subitem {main.cpp}, \hyperpage{90}
+  \item {processFile}
+    \subitem {convertCSV.cpp}, \hyperpage{86}
+    \subitem {convertCSV.h}, \hyperpage{71}
+
+  \indexspace
+
+  \item {rbn}
+    \subitem {BTreeIndexBlock::IndexEntry}, \hyperpage{47}
+  \item {read}
+    \subitem {BSSBlock}, \hyperpage{14}
+    \subitem {BSSFileHeader}, \hyperpage{31}
+    \subitem {BSSIndex}, \hyperpage{36}
+    \subitem {BTreeIndexBlock}, \hyperpage{40}
+    \subitem {FieldSchema}, \hyperpage{43}
+  \item {readBinaryFile}
+    \subitem {readBinaryFile.cpp}, \hyperpage{92}
+    \subitem {readBinaryFile.h}, \hyperpage{78}
+  \item {readBinaryFile.cpp}
+    \subitem {readBinaryFile}, \hyperpage{92}
+  \item {readBinaryFile.h}
+    \subitem {readBinaryFile}, \hyperpage{78}
+  \item {readBlock}
+    \subitem {BSSFile}, \hyperpage{23}
+  \item {readHeader}
+    \subitem {HeaderRecordBuffer}, \hyperpage{44}
+  \item {readIndex}
+    \subitem {IndexManager}, \hyperpage{48}
+  \item {ReadRecord}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{53}
+  \item {recordCount}
+    \subitem {BSSBlock::BlockHeader}, \hyperpage{5}
+    \subitem {HeaderRecordBuffer}, \hyperpage{46}
+
+  \indexspace
+
+  \item {search}
+    \subitem {BPlusTree}, \hyperpage{8}
+    \subitem {BTreeIndexBlock}, \hyperpage{41}
+  \item {searchByState}
+    \subitem {main.cpp}, \hyperpage{91}
+  \item {setAvailHeadRBN}
+    \subitem {BSSFileHeader}, \hyperpage{31}
+  \item {setBlockCount}
+    \subitem {BSSFileHeader}, \hyperpage{31}
+  \item {setFieldCount}
+    \subitem {BSSFileHeader}, \hyperpage{32}
+  \item {setIndexFileName}
+    \subitem {BSSFileHeader}, \hyperpage{32}
+  \item {setListHeadRBN}
+    \subitem {BSSFileHeader}, \hyperpage{32}
+  \item {setPrimaryKeyFieldIndex}
+    \subitem {BSSFileHeader}, \hyperpage{32}
+  \item {setRecordCount}
+    \subitem {BSSFileHeader}, \hyperpage{32}
+  \item {setRecordSizeFieldBytes}
+    \subitem {BSSFileHeader}, \hyperpage{32}
+  \item {setRootRBN}
+    \subitem {BSSFileHeader}, \hyperpage{32}
+  \item {setSizeFormatType}
+    \subitem {BSSFileHeader}, \hyperpage{33}
+  \item {size}
+    \subitem {IndexManager}, \hyperpage{49}
+  \item {src/BPlusTree.cpp}, \hyperpage{83}
+  \item {src/BSSBlock.cpp}, \hyperpage{83}
+  \item {src/BSSFile.cpp}, \hyperpage{84}
+  \item {src/BSSIndex.cpp}, \hyperpage{84}
+  \item {src/convertCSV.cpp}, \hyperpage{85}
+  \item {src/IndexManager.cpp}, \hyperpage{87}
+  \item {src/main.cpp}, \hyperpage{88}
+  \item {src/readBinaryFile.cpp}, \hyperpage{92}
+  \item {STATE\_LENGTH}
+    \subitem {ZipCodeRecordBuffer.h}, \hyperpage{80}
+  \item {STRING}
+    \subitem {HeaderBuffer.h}, \hyperpage{73}
+  \item {successorRBN}
+    \subitem {BSSBlock::BlockHeader}, \hyperpage{5}
+
+  \indexspace
+
+  \item {UINT32}
+    \subitem {HeaderBuffer.h}, \hyperpage{73}
+  \item {unpack}
+    \subitem {BTreeIndexBlock}, \hyperpage{41}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{54}
+  \item {unpackAllRecords}
+    \subitem {BSSBlock}, \hyperpage{15}
+
+  \indexspace
+
+  \item {version}
+    \subitem {HeaderRecordBuffer}, \hyperpage{46}
+
+  \indexspace
+
+  \item {write}
+    \subitem {BSSBlock}, \hyperpage{16}
+    \subitem {BSSFileHeader}, \hyperpage{33}
+    \subitem {BSSIndex}, \hyperpage{36}
+    \subitem {BTreeIndexBlock}, \hyperpage{41}
+    \subitem {FieldSchema}, \hyperpage{43}
+  \item {writeBlock}
+    \subitem {BSSFile}, \hyperpage{24}
+  \item {writeHeader}
+    \subitem {BSSFile}, \hyperpage{25}
+    \subitem {HeaderRecordBuffer}, \hyperpage{45}
+  \item {writeIndex}
+    \subitem {IndexManager}, \hyperpage{49}
+
+  \indexspace
+
+  \item {ZIP\_CODE\_LENGTH}
+    \subitem {ZipCodeRecordBuffer.h}, \hyperpage{80}
+  \item {ZipCodeRecordBuffer}, \hyperpage{49}
+    \subitem {getCounty}, \hyperpage{50}
+    \subitem {getLatitude}, \hyperpage{51}
+    \subitem {getLongitude}, \hyperpage{51}
+    \subitem {getPlaceName}, \hyperpage{51}
+    \subitem {getState}, \hyperpage{52}
+    \subitem {getZipCode}, \hyperpage{52}
+    \subitem {pack}, \hyperpage{53}
+    \subitem {print}, \hyperpage{53}
+    \subitem {ReadRecord}, \hyperpage{53}
+    \subitem {unpack}, \hyperpage{54}
+    \subitem {ZipCodeRecordBuffer}, \hyperpage{50}
+  \item {ZipCodeRecordBuffer.h}
+    \subitem {COUNTY\_LENGTH}, \hyperpage{80}
+    \subitem {LAT\_LONG\_LENGTH}, \hyperpage{80}
+    \subitem {PLACE\_NAME\_LENGTH}, \hyperpage{80}
+    \subitem {STATE\_LENGTH}, \hyperpage{80}
+    \subitem {ZIP\_CODE\_LENGTH}, \hyperpage{80}
+
+\end{theindex}
