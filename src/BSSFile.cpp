@@ -625,6 +625,16 @@ uint32_t BSSFile::getMinRecordCount() const {
     return (minRecords > 0) ? minRecords : 1;
 }
 
+bool BSSFile::writeHeader(const BSSFileHeader& newHeader) {
+    if (!file.is_open()) return false;
+    
+    // Update internal copy
+    header = newHeader;
+    
+    // Write to disk
+    return header.write(file);
+}
+
 const BSSFileHeader& BSSFile::getHeader() const {
     return header;
 }
